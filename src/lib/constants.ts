@@ -105,6 +105,21 @@ export const SERVICES = [
     description:
       "I build websites for local shop vendors in Hyderabad — completely free. I survey their business needs, understand their requirements, and deliver ready-to-use websites. Goal: bridge the digital gap for small businesses that can't afford web developers. Jabilicloud Kitchen is one such project where I delivered a cloud kitchen website from scratch.",
   },
+  {
+    title: "AI Consulting",
+    tagline: "Helping teams adopt AI where it actually pays off.",
+    skills: [
+      "AI Tooling Selection",
+      "Workflow Automation Advisory",
+      "AI-Assisted Development",
+      "Prompt Engineering",
+      "AI Adoption Roadmaps",
+      "Free-Tier AI Stacks",
+      "Human-in-the-Loop Safeguards",
+    ],
+    description:
+      "I advise teams on where AI genuinely saves time — from coding assistants to automated content pipelines. I evaluate tools, design human-in-the-loop safeguards, and build working prototypes on free-tier stacks so value is proven before any licence is bought. Real deployments, not slide decks.",
+  },
 ];
 
 export const TIMELINE = [
