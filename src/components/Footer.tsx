@@ -26,7 +26,7 @@ export default function Footer() {
               Mohammed Imthiyaz A
             </motion.p>
             <p className="mt-1 text-sm text-gray-400">
-              Senior Quality Analyst & Healthcare IT Specialist
+              Senior Quality Analyst | AI Consultant | Healthcare IT Specialist
             </p>
           </div>
 

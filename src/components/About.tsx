@@ -40,7 +40,7 @@ export default function About() {
 
             <AnimatedSection delay={0.1}>
               <p className="body-lg mb-6 text-charcoal/70">
-                Senior Quality Analyst and Business Analyst with 10+ years in
+                Senior Quality Analyst, Business Analyst and AI Consultant with 10+ years in
                 healthcare IT, specializing in Hospital Management System (HMS)
                 quality assurance, requirements engineering, and vendor/product
                 implementation across 150+ global deployments.

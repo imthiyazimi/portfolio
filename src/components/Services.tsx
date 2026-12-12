@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Shield, Layers, Heart, BrainCircuit } from "lucide-react";
+import { Shield, Layers, Heart, BrainCircuit, Sparkles } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import { SERVICES } from "@/lib/constants";
 import TiltCard from "./three/TiltCard";
@@ -12,6 +12,7 @@ const iconMap: Record<string, React.ComponentType<Record<string, unknown>>> = {
   "Business Analysis": Layers,
   "Healthcare Domain": Heart,
   "AI-Driven Automation": BrainCircuit,
+  "AI Consulting": Sparkles,
 };
 
 export default function Services() {
@@ -35,11 +36,11 @@ export default function Services() {
         <AnimatedSection>
           <p className="label mb-4 text-center text-coral">What I Do</p>
           <h2 className="heading-md mb-4 text-center text-charcoal">
-            Five ways I help healthcare systems
+            Six ways I help healthcare systems
           </h2>
           <p className="body-md mx-auto mb-16 max-w-2xl text-center text-slate-600">
-            Quality, analysis, and deep domain knowledge — the combination that
-            keeps hospital software running without fail.
+            Quality, analysis, AI consulting, and deep domain knowledge — the
+            combination that keeps hospital software running without fail.
           </p>
         </AnimatedSection>
 
