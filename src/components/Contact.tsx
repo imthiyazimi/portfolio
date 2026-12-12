@@ -3,16 +3,13 @@
 import { useState, FormEvent, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, Phone, MapPin, Linkedin, Github, CheckCircle, AlertCircle } from "lucide-react";
-import emailjs from "@emailjs/browser";
 import AnimatedSection from "./AnimatedSection";
 import { CONTACT } from "@/lib/constants";
 import TiltCard from "./three/TiltCard";
 import Parallax from "./three/Parallax";
 import FloatingText from "./three/FloatingText";
 
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT.email;
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
@@ -47,9 +44,6 @@ export default function Contact() {
   const _colorClasses = "text-teal-deep text-coral text-gold bg-teal-deep/10 bg-coral/10 bg-gold/10";
 
   useEffect(() => {
-    if (EMAILJS_PUBLIC_KEY) {
-      emailjs.init(EMAILJS_PUBLIC_KEY);
-    }
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
@@ -94,12 +88,32 @@ export default function Contact() {
     setStatus("sending");
 
     try {
-      await emailjs.sendForm(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        EMAILJS_PUBLIC_KEY
-      );
+      const formData = new FormData(formRef.current);
+
+      // Honeypot: bots that fill the hidden field get a fake success, no email sent
+      if (formData.get("_honey")) {
+        setStatus("success");
+        formRef.current.reset();
+        setValidationErrors({});
+        timeoutRef.current = setTimeout(() => setStatus("idle"), 4000);
+        return;
+      }
+
+      const payload = {
+        from_name: sanitizeInput((formData.get("from_name") as string || "").slice(0, MAX_NAME_LENGTH)),
+        from_email: (formData.get("from_email") as string || "").trim().slice(0, MAX_EMAIL_LENGTH),
+        message: sanitizeInput((formData.get("message") as string || "").slice(0, MAX_MESSAGE_LENGTH)),
+        _subject: `Portfolio contact from ${(formData.get("from_name") as string || "website").slice(0, 50)}`,
+        _template: "box",
+        _captcha: "false",
+      };
+
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`FormSubmit responded with ${res.status}`);
       setStatus("success");
       formRef.current.reset();
       setValidationErrors({});
@@ -335,6 +349,16 @@ export default function Contact() {
                   )}
                 </div>
 
+                {/* Honeypot spam trap — invisible to humans */}
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 {status === "success" && (
                   <motion.div
                     initial={{ opacity: 0, y: -10, rotateX: -20 }}
@@ -342,7 +366,7 @@ export default function Contact() {
                     className="mb-4 flex items-center gap-2 rounded-lg bg-green-50 p-3 text-sm text-green-700"
                     role="alert"
                   >
-                    <CheckCircle size={16} /> Message sent! Check your email.
+                    <CheckCircle size={16} /> Message sent! I&apos;ll get back to you soon.
                   </motion.div>
                 )}
 

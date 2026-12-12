@@ -107,7 +107,7 @@ export default function Hero() {
                 className="heading-lg mb-6 text-charcoal"
                 style={{ perspective: "1000px" }}
               >
-                Mohammed
+                Mohammed{" "}
                 <br />
                 <span className="bg-gradient-to-r from-teal-deep to-coral bg-clip-text text-transparent">
                   Imthiyaz A
@@ -157,6 +157,17 @@ export default function Hero() {
                 style={{ perspective: "1000px" }}
               >
                 Get in Touch
+              </motion.a>
+              <motion.a
+                href="/Mohammed_Imthiyaz_A_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+                whileHover={{ scale: 1.05, rotateY: -5 }}
+                whileTap={{ scale: 0.95 }}
+                style={{ perspective: "1000px" }}
+              >
+                Download Resume
               </motion.a>
             </motion.div>
 
@@ -208,7 +219,7 @@ export default function Hero() {
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   <img
-                    src="/images/profile.png"
+                    src="/images/profile.webp"
                     alt="Mohammed Imthiyaz A"
                     className="h-[300px] w-auto object-cover sm:h-[380px] lg:h-[480px]"
                     onError={() => setImgError(true)}

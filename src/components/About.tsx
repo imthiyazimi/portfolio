@@ -111,7 +111,7 @@ export default function About() {
                     style={{ perspective: "1000px" }}
                   >
                     <img
-                      src="/images/profile.png"
+                      src="/images/profile.webp"
                       alt="Mohammed Imthiyaz A"
                       className="w-full object-cover object-center"
                       style={{ aspectRatio: "3/4" }}

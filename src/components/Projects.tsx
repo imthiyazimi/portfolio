@@ -105,7 +105,7 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: n
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", minHeight: "420px" }}
             >
               <div className="flex h-full flex-col text-white">
-                <h3 className="font-serif text-2xl mb-4">{project.title}</h3>
+                <p className="font-serif text-2xl mb-4">{project.title}</p>
                 <p className="text-teal-100 mb-6">{project.subtitle}</p>
 
                 <div className="mb-6">

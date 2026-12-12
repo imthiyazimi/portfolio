@@ -35,7 +35,7 @@ export default function Services() {
         <AnimatedSection>
           <p className="label mb-4 text-center text-coral">What I Do</p>
           <h2 className="heading-md mb-4 text-center text-charcoal">
-            Three ways I help healthcare systems
+            Five ways I help healthcare systems
           </h2>
           <p className="body-md mx-auto mb-16 max-w-2xl text-center text-slate-600">
             Quality, analysis, and deep domain knowledge — the combination that
