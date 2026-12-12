@@ -11,6 +11,7 @@ import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
 import Process from "@/components/Process";
 import Education from "@/components/Education";
+import Publications from "@/components/Publications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -47,6 +48,7 @@ export default function Home() {
       <Projects />
       <Process />
       <Education />
+      <Publications />
       <Contact />
       <Footer />
     </main>

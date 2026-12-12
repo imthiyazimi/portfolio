@@ -21,8 +21,40 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://myportfolio-seven-ruby-43.vercel.app";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mohammed Imthiyaz A",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/profile.png`,
+  email: "mailto:Imthiyazzilaan@gmail.com",
+  telephone: "+91-8695067338",
+  jobTitle: "Senior Quality Analyst & Business Analyst",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://linkedin.com/in/mohammed-imthiyaz-a-63266446/",
+    "https://github.com/imthiyazimi",
+  ],
+  knowsAbout: [
+    "Healthcare IT",
+    "Quality Assurance",
+    "Test Automation",
+    "Business Analysis",
+    "Hospital Management Systems",
+    "AI-Driven Automation",
+    "Power BI Reporting",
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://myportfolio-seven-ruby-43.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | Healthcare IT | AI Automation",
   description:
     "Senior Quality Analyst & Business Analyst with 10+ years in healthcare IT. Specializing in HMS quality assurance, AI-driven test automation, and vendor implementation across 150+ global deployments. Zero critical production defects.",
@@ -69,7 +101,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${dmSerif.variable} ${jetbrains.variable}`}
     >
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
