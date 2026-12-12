@@ -31,7 +31,7 @@ const personJsonLd = {
   image: `${SITE_URL}/images/profile.png`,
   email: "mailto:Imthiyazzilaan@gmail.com",
   telephone: "+91-8695067338",
-  jobTitle: "Senior Quality Analyst & Business Analyst",
+  jobTitle: "Senior Quality Analyst, Business Analyst & AI Consultant",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Hyderabad",
@@ -55,12 +55,13 @@ const personJsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | Healthcare IT | AI Automation",
+  title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | AI Consultant | Healthcare IT",
   description:
     "Senior Quality Analyst & Business Analyst with 10+ years in healthcare IT. Specializing in HMS quality assurance, AI-driven test automation, and vendor implementation across 150+ global deployments. Zero critical production defects.",
   keywords: [
     "Senior Quality Analyst",
     "Business Analyst",
+    "AI Consultant",
     "Healthcare IT",
     "Hospital Management System",
     "HMS",
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | Healthcare IT",
+    title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | AI Consultant | Healthcare IT",
     description:
       "10+ years. 150+ hospitals. Zero critical production defects. AI-driven automation specialist building tools that eliminate manual bottlenecks.",
     type: "website",
@@ -84,7 +85,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Imthiyaz A | Senior QA & Business Analyst",
+    title: "Mohammed Imthiyaz A | Senior QA & Business Analyst | AI Consultant",
     description:
       "10+ years. 150+ hospitals. Zero critical production defects. AI-driven automation specialist.",
     images: ["/images/profile.png"],
