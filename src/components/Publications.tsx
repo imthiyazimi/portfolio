@@ -43,14 +43,6 @@ const PUBLICATIONS: Publication[] = [
   {
     icon: Youtube,
     tag: "YouTube",
-    title: "Stick Cat Academy",
-    blurb: "Kids' learning adventures — scripted, voiced, rendered and published by a fully automated pipeline.",
-    href: "https://www.youtube.com/@StickCatAcademy",
-    cta: "Watch channel",
-  },
-  {
-    icon: Youtube,
-    tag: "YouTube",
     title: "Future Intelligence",
     blurb: "Daily AI news digest — RSS in, narrated video out, 100% automated.",
     href: "https://www.youtube.com/@FutureIntelligence",
